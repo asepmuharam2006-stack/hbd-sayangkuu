@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Untuk Kesayanganku ❤️</title>
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            background-color: #ffe6e6; /* Warna latar pink pastel */
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            text-align: center;
+            overflow: hidden;
+        }
+        .container {
+            background-color: white;
+            padding: 40px;
+            border-radius: 20px;
+            box-shadow: 0 10px 20px rgba(255, 77, 77, 0.2);
+            max-width: 80%;
+            width: 400px;
+            z-index: 10;
+        }
+        h1 {
+            color: #ff4d4d;
+            font-size: 2em;
+            margin-bottom: 10px;
+        }
+        p {
+            color: #444;
+            font-size: 1.1em;
+            line-height: 1.6;
+            display: none; /* Disembunyikan sebelum tombol diklik */
+        }
+        button {
+            background-color: #ff4d4d;
+            color: white;
+            border: none;
+            padding: 12px 25px;
+            font-size: 1.1em;
+            border-radius: 25px;
+            cursor: pointer;
+            transition: 0.3s;
+            margin-top: 15px;
+            font-weight: bold;
+        }
+        button:hover {
+            background-color: #e60000;
+            transform: scale(1.05);
+        }
+        .heart {
+            position: absolute;
+            color: #ff4d4d;
+            font-size: 24px;
+            animation: floatUp linear infinite;
+        }
+        @keyframes floatUp {
+            0% { transform: translateY(100vh) scale(0); opacity: 1; }
+            100% { transform: translateY(-10vh) scale(1.5); opacity: 0; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <h1 id="title">Halo Sayang! 👋</h1>
+        <button id="btn">Ada Sesuatu Buat Kamu, Klik Ya!</button>
+        
+        <p id="message">
+            Selamat ulang tahun! 🎉🎂<br><br>
+            Terima kasih ya sudah jadi alasan bahagiaku setiap hari. Semoga di umur yang baru ini kamu makin sukses, sehat selalu, dan semua impian kamu tercapai.<br><br>
+            <i>I love you so much!</i> 🥰
+        </p>
+    </div>
+
+    <script>
+        const btn = document.getElementById('btn');
+        const message = document.getElementById('message');
+        const title = document.getElementById('title');
+
+        btn.addEventListener('click', () => {
+            btn.style.display = 'none'; // Menghilangkan tombol
+            message.style.display = 'block'; // Menampilkan pesan
+            title.innerText = "Happy Birthday! 🎈"; // Mengganti judul
+            createHearts(); // Memanggil animasi hati
+        });
+
+        // Fungsi membuat hujan hati
+        function createHearts() {
+            setInterval(() => {
+                const heart = document.createElement('div');
+                heart.classList.add('heart');
+                heart.innerHTML = '❤️';
+                heart.style.left = Math.random() * 100 + 'vw';
+                heart.style.animationDuration = Math.random() * 3 + 2 + 's';
+                document.body.appendChild(heart);
+
+                setTimeout(() => {
+                    heart.remove();
+                }, 5000);
+            }, 300);
+        }
+    </script>
+</body>
+</html>
